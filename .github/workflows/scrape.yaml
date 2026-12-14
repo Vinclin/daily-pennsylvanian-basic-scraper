@@ -12,12 +12,7 @@ jobs:
     name: Scrape Update 🔄
     runs-on: ubuntu-latest
     permissions:
-      actions: write
-      checks: write
       contents: write
-      deployments: write
-      pull-requests: write
-      repository-projects: write
 
     steps:
       - name: 📥 Check out repository code
@@ -50,7 +45,7 @@ jobs:
           pipenv run python ./script.py
 
       - name: 🚀 Commit generated logs
-        uses: EndBug/add-and-commit@v11
+        uses: EndBug/add-and-commit@cc9c08ba6c8df3b93a8f2db63e89b98368ae2ae8 # v11.1.1
         with:
           message: "Commit updated data 📈"
           add: "./data/*.json"
